@@ -20,7 +20,7 @@ import {
   X
 } from "lucide-react";
 import { Toaster, toast } from "sonner";
-import { supabase } from "./supabase";
+import { isSupabaseConfigured, supabase } from "./supabase";
 import "./styles.css";
 
 const DEFAULT_CATEGORIES = ["Marketing", "Coding", "Design", "Business", "SEO", "Other"];
@@ -60,6 +60,11 @@ function App() {
   const [loadingSession, setLoadingSession] = useState(true);
 
   useEffect(() => {
+    if (!isSupabaseConfigured) {
+      setLoadingSession(false);
+      return;
+    }
+
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session);
       setLoadingSession(false);
@@ -79,11 +84,38 @@ function App() {
     return <Splash />;
   }
 
+  if (!isSupabaseConfigured) {
+    return <ConfigError />;
+  }
+
   return (
     <>
       <Toaster richColors position="top-right" theme="dark" />
       {session ? <Vault session={session} /> : <AuthScreen />}
     </>
+  );
+}
+
+function ConfigError() {
+  return (
+    <main className="auth-shell min-h-screen bg-vault-ink px-5 py-8 text-white">
+      <section className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-4xl place-items-center">
+        <div className="w-full rounded-[2rem] border border-amber-300/20 bg-white/[0.07] p-6 shadow-card backdrop-blur-xl md:p-8">
+          <div className="mb-6 inline-flex items-center gap-3 rounded-2xl bg-vault-soft px-4 py-3 text-zinc-950">
+            <Archive className="h-5 w-5 text-vault-amber" />
+            <span className="font-black">Prompt Vault setup needed</span>
+          </div>
+          <h1 className="text-3xl font-black md:text-5xl">Supabase environment variables are missing.</h1>
+          <p className="mt-4 max-w-2xl text-zinc-300">
+            Add these variables in Vercel Project Settings, then redeploy the app.
+          </p>
+          <div className="mt-6 grid gap-3 text-sm font-semibold">
+            <code className="rounded-2xl border border-white/10 bg-black/30 p-4 text-amber-100">VITE_SUPABASE_URL</code>
+            <code className="rounded-2xl border border-white/10 bg-black/30 p-4 text-amber-100">VITE_SUPABASE_PUBLISHABLE_KEY</code>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
 
