@@ -1,0 +1,209 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #0f0f1a;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #0f0f1a;
+  font-family: "DM Sans", Inter, ui-sans-serif, system-ui;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.auth-shell {
+  background:
+    radial-gradient(circle at 17% 18%, rgba(247, 233, 185, 0.18), transparent 28rem),
+    radial-gradient(circle at 83% 72%, rgba(245, 158, 11, 0.16), transparent 30rem),
+    #0f0f1a;
+}
+
+.auth-card,
+.prompt-card {
+  animation: rise 0.55s ease both;
+}
+
+.field {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+  color: white;
+  outline: none;
+  padding: 0.95rem 1rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.field::placeholder {
+  color: rgb(113 113 122);
+}
+
+.field:focus {
+  border-color: rgba(245, 158, 11, 0.72);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.search-field {
+  padding-left: 3.65rem;
+}
+
+select.field option {
+  background: #171724;
+  color: white;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: rgb(228 228 231);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.icon-button,
+.header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgb(244 244 245);
+  font-size: 0.875rem;
+  font-weight: 800;
+  padding: 0.85rem 1rem;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.icon-button:hover,
+.header-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #f59e0b;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgb(212 212 216);
+  font-size: 0.875rem;
+  font-weight: 800;
+  padding: 0.75rem 0.95rem;
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.tab span {
+  display: grid;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 0.75rem;
+}
+
+.tab:hover,
+.tab-active {
+  transform: translateY(-1px);
+  background: #f59e0b;
+  color: #09090b;
+}
+
+.tab-active span {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.card-action,
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  border-radius: 1rem;
+  font-size: 0.875rem;
+  font-weight: 900;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease, background 160ms ease;
+}
+
+.card-action:hover,
+.card-icon:hover {
+  transform: translateY(-1px);
+}
+
+.card-icon {
+  width: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.07);
+  color: rgb(228 228 231);
+}
+
+.card-icon:hover {
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #f59e0b;
+}
+
+.line-clamp-6 {
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-card {
+    border-radius: 1.5rem;
+    padding: 1rem;
+  }
+
+  .field {
+    border-radius: 1.15rem;
+    font-size: 0.95rem;
+  }
+
+  .search-field {
+    padding-left: 3.75rem;
+    padding-right: 0.85rem;
+  }
+
+  .tab {
+    padding: 0.72rem 0.85rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-field {
+    padding-left: 3.4rem;
+  }
+}
